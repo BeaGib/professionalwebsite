@@ -1,463 +1,409 @@
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: white;
+/* ==========================================================================
+   Beatrice Gibertini: design system
+   Fonts come from fonts.css (self-hosted). Plain CSS, no build step.
+   Sections: 1 tokens, 2 base, 3 type, 4 nav, 5 layout, 6 components,
+             7 page-specific, 8 responsive
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+    --bg: #faf7f2;          /* warm off-white page */
+    --surface: #f1ece2;     /* cards, quiet panels */
+    --ink: #1c1a17;         /* body text */
+    --muted: #5f5a52;       /* secondary text */
+    --rule: #e2dacb;        /* hairlines */
+    --accent: #0b6b63;      /* links, buttons (deep teal) */
+    --accent-dark: #07514b; /* hover */
+
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+    --measure: 44rem;       /* comfortable line length for reading */
+    --wide: 68rem;          /* page container */
+    --gutter: 1.5rem;
 }
 
-/* General styling for links and headers */
+/* 2. Base ------------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;       /* 17px */
+    line-height: 1.65;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
 
 a {
-    color: #007c91;
-    text-decoration: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+a:hover { color: var(--accent-dark); text-decoration-thickness: 2px; }
+
+a:focus-visible,
+label:focus-visible,
+summary:focus-visible,
+#menu-toggle:focus-visible ~ .menu-icon {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
-a.textlink {
-    color: #00434f;
-    text-decoration: none;
-}
+/* old class kept so existing markup still works */
+a.textlink { color: var(--accent); }
 
-a:hover {
-    color: #005c6a;
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0.5rem;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.5rem 1rem;
+    z-index: 2000;
 }
+.skip-link:focus { left: 0.5rem; }
 
-a.textlink:hover {
-    color: #007c91;
+/* 3. Type ------------------------------------------------------------------ */
+h1, h2, h3 {
+    font-family: var(--serif);
+    color: var(--ink);
+    line-height: 1.2;
+    font-weight: 500;
 }
 
 h1 {
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 300;
-    font-size: 32px;
-    margin-bottom: 20px;
+    font-size: clamp(2rem, 4.5vw, 2.9rem);
+    letter-spacing: -0.01em;
+    margin: 0 0 1.25rem;
 }
 
 h2 {
-    font-size: 24px;
-    margin-top: 45px;
-    margin-bottom: 10px;
-    color: #333;
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 400;
+    font-size: 1.6rem;
+    margin: 3.25rem 0 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
 }
 
-h2::after {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 1px;
-    background-color: #ccc;
-    margin-top: 5px;
+h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.35rem;
 }
 
+p { margin: 0 0 1em; }
 
-ul.itemize {
-    width: 90%; /* Ensures the UL takes full width */
+.lede {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 36rem;
 }
 
-ul.itemize li {
-    margin-top: 15px;
-    margin-bottom: 10px;
-    margin-left: 5px; /* Adds space for the bullet outside the text block */
-    padding-left: 5px; /* Adds space between the bullet and the text */
+.eyebrow {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.75rem;
 }
 
-ul.itemize li::marker {
-    color: #333;
-    /* font-size: 20pt;
-        vertical-align: bottom; */ 
-}
+.note, .muted { color: var(--muted); }
 
-/* Navigation bar */
+ul.itemize { padding-left: 1.25rem; max-width: var(--measure); }
+ul.itemize li { margin: 0.6rem 0; padding-left: 0.25rem; }
+ul.itemize li::marker { color: var(--accent); }
+
+/* 4. Navigation ------------------------------------------------------------ */
+nav {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+}
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1000px;
-    margin: 0 auto; 
-    padding: 0 20px;
-}
-
-nav {
-    background-color: #1f1f21; /* #222; */
-}
-
-nav ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    /* Not needed it seeems 
-    flex-grow: 1;
-    justify-content: flex-end;
-    */
-    /* justify-content: center; */
-}
-
-nav ul li {
-    display: inline-block;
-}
-
-nav a, nav a:hover {
-    color: white;
-}
-
-nav ul li a {
-    padding: 15px 20px;
-    display: block; 
-}
-
-nav ul li a:hover, nav ul li a.active {
-    background-color: #444;
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    min-height: 4.25rem;
 }
 
 .navbar a.name {
-    color: white;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
     text-decoration: none;
-    font-size: 21px;
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 400;
-    /* margin-left: 20px; */
+    letter-spacing: -0.005em;
 }
 
-/* Hamburger Menu for Mobile View */ 
-/* Source: https://medium.com/creative-technology-concepts-code/responsive-mobile-dropdown-navigation-using-css-only-7218e4498a99; */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.25rem;
+}
 
+nav ul li a {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+nav ul li a:hover { color: var(--ink); }
+
+nav ul li a.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+/* Hamburger (CSS only, hidden on desktop) */
 .navbar .menu-icon {
-    display: none; /* Hidden by default, will be displayed on mobile */
+    display: none;
     cursor: pointer;
+    user-select: none;
+    padding: 1.5rem var(--gutter);
     position: absolute;
     top: 0;
     right: 0;
-    padding: 24px 20px;
-    user-select: none; /*Disables text selection on the element and its children.*/ 
-    z-index: 1000; /* Ensure it's above other content */
+    z-index: 1100;
 }
-/* This is the middle bar */
 .navbar .menu-icon .navicon {
-    background: #fff;
     display: block;
-    width: 18px;
+    width: 20px;
     height: 2px;
+    background: var(--ink);
     position: relative;
     transition: background-color 0.2s ease-out;
 }
-/* These are the top and bottom bars */ 
-.navbar .menu-icon .navicon:before,
-.navbar .menu-icon .navicon:after {
+.navbar .menu-icon .navicon::before,
+.navbar .menu-icon .navicon::after {
     content: '';
-    background: #fff;
     display: block;
     width: 100%;
     height: 100%;
+    background: var(--ink);
     position: absolute;
     transition: transform 0.2s ease-out;
 }
-/* This shifts the befor and after bars */ 
-.navbar .menu-icon .navicon:before {
-    top: 5px;
-}
-.navbar .menu-icon .navicon:after {
-    top: -5px;
-}
-/* This is the checkbox. It is always hidden */ 
+.navbar .menu-icon .navicon::before { top: 6px; }
+.navbar .menu-icon .navicon::after { top: -6px; }
+
 #menu-toggle {
-    display: none;
+    /* visually hidden but still keyboard reachable */
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
 }
 
-/* Content and Footer */ 
-
+/* 5. Layout ---------------------------------------------------------------- */
 .content {
-    max-width: 1000px;
+    max-width: var(--wide);
     margin: 0 auto;
-    padding: 20px;
+    padding: 3rem var(--gutter) 2rem;
 }
+
+/* long-form pages keep a readable line length */
+.content > p,
+.content > .article,
+.content > ul,
+.content > h1,
+.content > h2,
+.content > h3 { max-width: var(--measure); }
 
 footer {
-    background-color: white;
-    padding: 20px;
-    text-align: center;
-    margin-top: 40px;
-}
-
-footer p {
-    color: #888;
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 300;
-    font-size: 16px;
-    margin: 0;
-}
-
-
-/* Index page profile */
-
-
-.profile {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 80px;
-    margin-bottom: 70px;
-}
-
-.profile-picture {
-    flex: 1;
-    text-align: center;
-    padding-right: 20px;
-    padding-top: 13px;
-}
-
-.profile-picture img {
-    max-width: 320px;
-    height: auto;
-    /* border-radius: 50%; */
-}
-
-.profile-info {
-    flex: 1;
-}
-
-.profile-info h1 {
-    font-size: 32px;
-    margin-bottom: 20px;
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 300;
-}
-
-.profile-info p {
-    font-size: 18px;
-    line-height: 1.6;
-}
-
-/* Social Icons */
-
-.social-icons {
-    text-align: center;
-    margin-top: 10px;
-    margin-bottom: 10px;
-}
-
-.social-icons a {
-    display: inline-block;
-    color: #1f1f21; /* #222; */
-    margin: 0 15px;
-}
-
-.social-icons svg {
-    width: auto;
-    height: 32px;
-    vertical-align: middle;
-}
-
-.social-icons a:hover {
-   color: #444;
-}
-
-#social-contact {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: calc(var(--wide) - 2 * var(--gutter));
+    margin: 3rem auto 0;
+    padding: 1.5rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
     text-align: left;
 }
-
-/* Research Page */
-
-.article {
-    margin-bottom: 30px;
+footer p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
 }
 
-.article h3 {
-    color: #111;
-    font-size: 20px;
-    margin-bottom: 0px; /* 5px; */
-}
-
-.with-picture h3 {
-    color: #111;
-    font-size: 20px;
-    margin-top: 0px;
-    margin-bottom: 0px; /* 5px; */
-}
-
-.venue {
-    font-style: italic;
-    margin-bottom: 5px; /* 10px; */
-}
-
-.abstract {
-    margin-bottom: 10px;
-}
-
-.links {
-    margin-bottom: 10px;
-}
-
-.with-picture {
-    display: flex;
-    align-items: flex-start; /* row; */
-    margin-top: 50px;
-}
-
-.with-picture img, .with-picture > a {
-    order: 1;
-    width: 200px;
-    margin-right: 20px;
-}
-.data-product img, .data-product > a {
-    width: 300px !important;
-}
-
-/* linked pictures */
-.with-picture > a:hover {
-    opacity: 80%;
-}
-
-.article-content {
-    flex: 1;
-}
-
-.with-picture .article-content {
-    order: 2;
-}
-
-/* Software Page */
-
-.software-name {
-    font-family: 'Open Sans', sans-serif;
-    font-weight: 400;
-    margin-top: 5px;
-    margin-bottom: 8px;
-}
-
-.software-description {
-    margin-top: 0px;
-    margin-bottom: 10px;
-}
-
-
-.badges {
+/* 6. Components ------------------------------------------------------------ */
+.btn {
     display: inline-block;
-    margin-bottom: 8px;
+    padding: 0.8rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-radius: 3px;
+    border: 1px solid var(--accent);
+}
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover { background: var(--surface); color: var(--accent-dark); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+    margin: 1.5rem 0;
 }
 
-.badges img {
-    margin: 2px 0px;
-    height: 1.3em;
-    width: auto;
-    vertical-align: middle;
+.card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem;
+}
+.card h3 { font-size: 1.15rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.975rem; }
+
+/* collapsible abstracts: <details><summary>Abstract</summary>...</details> */
+details.abstract-toggle { margin: 0.5rem 0 0.75rem; }
+details.abstract-toggle summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+details.abstract-toggle[open] summary { margin-bottom: 0.5rem; }
+
+/* case-study blocks (Work page) */
+.case { margin: 2rem 0 3rem; max-width: var(--measure); }
+.case dl { margin: 1.25rem 0 0; }
+.case dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 1.25rem;
+}
+.case dd { margin: 0.25rem 0 0; }
+
+/* institution strip */
+.strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-/* Contact Page */
+/* 7. Page specific --------------------------------------------------------- */
 
-#institute-logo {
-    height: 80px;
-    width: auto;
-    margin-top: -10px;
+/* Home */
+.profile {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    align-items: start;
+    margin: 1rem 0 3rem;
 }
+.profile-picture { padding: 0; text-align: left; }
+.profile-picture img {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    border-radius: 3px;
+}
+.profile-info h1 { margin-bottom: 1rem; }
+.profile-info p { font-size: 1.0625rem; line-height: 1.65; }
 
-/* Mobile firendliness */
+.social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 0 0 2rem;
+    text-align: left;
+}
+.social-icons a { color: var(--muted); display: inline-flex; }
+.social-icons a:hover { color: var(--accent); }
+.social-icons svg { width: auto; height: 1.6rem; }
+#social-contact { text-align: left; }
 
+/* Research */
+.article { margin: 0 0 2.25rem; }
+.article h3 { font-size: 1.2rem; line-height: 1.3; }
+.venue {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    font-style: normal;
+    color: var(--muted);
+}
+.abstract { margin: 0.5rem 0 0.75rem; }
+.links { margin: 0 0 0.5rem; font-size: 0.9rem; }
+
+/* Contact */
+#institute-logo { height: 5rem; width: auto; }
+
+/* 8. Responsive ------------------------------------------------------------ */
 @media screen and (max-width: 850px) {
     .navbar {
         flex-wrap: wrap;
-        padding: 0px;
-        height: 50px;
-    }
-    .name {
-        padding: 0px 20px;
+        min-height: 4rem;
     }
 
     nav ul {
-        display: flex;
         flex-direction: column;
-        background-color: rgb(0, 0, 0, 0.7);
-        width: 100%;
-        /* This is just needed for dropdown to be above the other content */ 
+        gap: 0;
         position: absolute;
-        top: 50px;
-        z-index: 1000; /* Ensure it's always above highlighted pictures */
-        /* This is for the dropdown animation */ 
+        top: 4rem;
+        left: 0;
+        width: 100%;
+        background: var(--bg);
+        border-bottom: 1px solid var(--rule);
+        z-index: 1000;
         visibility: hidden;
-        max-height: 0px; /* initially zero height to have transition */
-        overflow: hidden; /* Hide overflow to prevent content (li) from spilling out */
+        max-height: 0;
+        overflow: hidden;
         transition: visibility 0s, max-height 0.2s ease-out;
     }
-    nav ul li a:hover, nav ul li a.active {
-        background-color: rgba(255, 255, 255, 0.35);
+    nav ul li a {
+        padding: 0.9rem var(--gutter);
+        border-bottom: 0;
+        border-left: 3px solid transparent;
     }
+    nav ul li a.active { border-left-color: var(--accent); }
 
-    /* Show the menu icon on mobile */
-    .navbar .menu-icon {
-        display: inline-block; 
-    }
-    /*Now the action when it is clicked */
-    #menu-toggle:checked ~ ul {
-        visibility: visible;
-        max-height: 400px;
-    }
-    #menu-toggle:checked ~ .menu-icon .navicon {
-        background-color: transparent;
-    }
-    #menu-toggle:checked ~ .menu-icon .navicon:before {
-        transform: translateY(-5px) rotate(-45deg);
-    }
-    #menu-toggle:checked ~ .menu-icon .navicon:after {
-        transform: translateY(5px) rotate(45deg);
-    }
+    .navbar .menu-icon { display: inline-block; }
 
-    /* Old static version
-    .menu-icon {
-        display: block;
-        color: white;
-        font-size: 24px;
-        cursor: pointer;
-        padding-right: 10px;
-        padding-top: 9px;
-        padding-bottom: 11.5px;
-        order: 2;
-    }*/
+    #menu-toggle:checked ~ ul { visibility: visible; max-height: 24rem; }
+    #menu-toggle:checked ~ .menu-icon .navicon { background-color: transparent; }
+    #menu-toggle:checked ~ .menu-icon .navicon::before { transform: translateY(-6px) rotate(-45deg); }
+    #menu-toggle:checked ~ .menu-icon .navicon::after { transform: translateY(6px) rotate(45deg); }
 
+    .profile { grid-template-columns: 1fr; gap: 1.75rem; }
+    .profile-picture img { max-width: 18rem; }
 }
 
-/* Handy */
 @media screen and (max-width: 600px) {
-    .profile {
-        flex-direction: column;
-        align-items: center;
-        margin-top: 10px;
-        margin-bottom: 40px;
-    }
-    .profile-picture {
-        padding: 0;
-        margin: 0 auto;
-    }
-    .profile-info {
-        text-align: center;
-    }
+    body { font-size: 1rem; }
+    .content { padding-top: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    .btn-row .btn { flex: 1 1 100%; text-align: center; }
+}
 
-
-    .with-picture {
-        flex-direction: column;
-        /* align-items: center; */
-    }
-
-    .with-picture img, .with-picture > a {
-        order: 2;
-        margin-top: 2px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .data-product img, .data-product > a {
-        width: 100% !important;
-    }
-
-    .with-picture .article-content {
-        order: 1;
-    }
-
-    .abstract, .software-description {
-        text-align: justify;
-    }
-
-    .social-icons a {
-        margin: 0 10px;
-    }
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
 }
